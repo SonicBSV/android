@@ -34,3 +34,9 @@ All supported devices are built weekly and periodically as changes are committed
 You can view the current build statuses at [LineageOS Buildkite](https://buildkite.com/lineageos).
 
 Builds produced weekly by the buildbot can be downloaded from [LineageOS downloads](https://download.lineageos.org/).
+
+
+Device manifests
+----------------
+
+Optional local manifests for ASUS X00TD/X01BD and Xiaomi Redmi 4 Prime (markw), plus reduced sync defaults for unrelated emulator/Google device trees, are documented in [snippets/README.md](snippets/README.md).

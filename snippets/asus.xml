@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <!-- ASUS Zenfone Max Pro M1 (X00TD) and Max Pro M2 (X01BD), LineageOS 20 -->
+  <project path="device/asus/sdm660-common" name="SonicBSV/android_device_asus_sdm660-common-4.19" revision="lineage-20.0" />
+  <project path="device/asus/X00TD" name="SonicBSV/android_device_asus_X00TD-4.19" revision="lineage-20.0" />
+  <project path="device/asus/X01BD" name="SonicBSV/android_device_asus_X01BD-4.19" revision="lineage-20.0" />
+  <project path="vendor/asus" name="SonicBSV/proprietary_vendor_asus-4.19" revision="lineage-20.0" />
+  <project path="kernel/asus/sdm660" name="SonicBSV/android_kernel_asus_sdm660-4.19" revision="lineage-20.0" />
+</manifest>
