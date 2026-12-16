@@ -31,16 +31,31 @@ subject='/C=US/ST=State/L=City/O=Organization/OU=Android/CN=Android/emailAddress
 keys_dir=vendor/lineage-priv/keys
 mkdir -m 700 -p "$keys_dir"
 
-for key in bluetooth media networkstack nfc platform releasekey sdk_sandbox shared testkey verifiedboot; do
+key_list='bluetooth media networkstack nfc platform releasekey sdk_sandbox shared testkey verifiedboot'
+
+# Check every existing pair first. Do not generate anything if any pair is partial.
+for key in $key_list; do
+  private="$keys_dir/$key.pk8"
+  public="$keys_dir/$key.x509.pem"
+  if { [ -e "$private" ] && [ ! -f "$private" ]; } ||
+     { [ -e "$public" ] && [ ! -f "$public" ]; }; then
+    echo "Unexpected file type for $key; inspect $private and $public" >&2
+    exit 1
+  elif [ -e "$private" ] && [ ! -e "$public" ] ||
+       [ ! -e "$private" ] && [ -e "$public" ]; then
+    echo "Incomplete key pair for $key; inspect $private and $public" >&2
+    exit 1
+  fi
+done
+
+# Keep complete pairs and generate only pairs where both files are absent.
+for key in $key_list; do
   private="$keys_dir/$key.pk8"
   public="$keys_dir/$key.x509.pem"
   if [ -f "$private" ] && [ -f "$public" ]; then
     echo "Keeping existing key pair: $key"
-  elif [ ! -e "$private" ] && [ ! -e "$public" ]; then
-    ./development/tools/make_key "$keys_dir/$key" "$subject" || exit 1
   else
-    echo "Incomplete key pair for $key; inspect $private and $public before continuing" >&2
-    exit 1
+    ./development/tools/make_key "$keys_dir/$key" "$subject" || exit 1
   fi
 done
 ```
