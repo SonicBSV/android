@@ -55,7 +55,18 @@ for key in $key_list; do
   if [ -f "$private" ] && [ -f "$public" ]; then
     echo "Keeping existing key pair: $key"
   else
-    ./development/tools/make_key "$keys_dir/$key" "$subject" || exit 1
+    # LOS 20 make_key may return 1 from its EXIT trap even after producing both files.
+    if ./development/tools/make_key "$keys_dir/$key" "$subject"; then
+      make_key_status=0
+    else
+      make_key_status=$?
+    fi
+    if [ -f "$private" ] && [ -f "$public" ]; then
+      echo "Generated key pair: $key (make_key exit status: $make_key_status)"
+    else
+      echo "make_key did not produce a complete pair for $key (exit status: $make_key_status)" >&2
+      exit 1
+    fi
   fi
 done
 ```
