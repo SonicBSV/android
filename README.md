@@ -11,7 +11,7 @@
 ## Инициализация исходников
 
 ```sh
-repo init -u https://github.com/SonicBSV/android.git -b lineage-20.0 --git-lfs
+repo init -u https://github.com/SonicBSV/android.git -b arena/dc195a9b-android --git-lfs
 ```
 
 ## Подключение манифеста устройства
