@@ -1130,5 +1130,6 @@
   <project path="tools/trebuchet" name="platform/tools/trebuchet" groups="tools,cts,pdk,pdk-cw-fs,pdk-fs" remote="aosp" />
 
   <include name="snippets/lineage.xml" />
-  <include name="snippets/pixel.xml" />
+  <include name="snippets/asus.xml" />
+  <include name="snippets/markw.xml" />
 </manifest>

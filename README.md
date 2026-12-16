@@ -8,30 +8,16 @@
 
 В `default.xml` сохранены базовые проекты Android/LineageOS. Из синхронизации по умолчанию исключены некоторые проекты Google/Pixel и эмуляторов, не требуемые целевыми устройствами. Не удаляйте базовые системные проекты для дальнейшего сокращения синхронизации: это может нарушить сборку.
 
-## Инициализация исходников
+## Синхронизация исходников
 
 ```sh
 repo init -u https://github.com/SonicBSV/android.git -b arena/dc195a9b-android --git-lfs
-```
-
-## Подключение манифеста устройства
-
-После `repo init` скопируйте общий манифест дополнений и файл нужного устройства в `.repo/local_manifests/`:
-
-```sh
-mkdir -p .repo/local_manifests
-cp .repo/manifests/snippets/lineage.xml .repo/local_manifests/lineage.xml
-
-# Для ASUS X00TD или X01BD:
-cp .repo/manifests/snippets/asus.xml .repo/local_manifests/asus.xml
-
-# Для Xiaomi Redmi 4 Prime (markw) вместо asus.xml:
-# cp .repo/manifests/snippets/markw.xml .repo/local_manifests/markw.xml
-
 repo sync -c --no-tags
 ```
 
-В `snippets/lineage.xml` оставлены общие дополнения для целевых Qualcomm-платформ и kernel build tools; ссылки на CAF-проекты других SoC удалены. Используйте **либо** `asus.xml`, **либо** `markw.xml`, если собираете только одно устройство. Для обоих семейств можно подключить оба файла.
+`default.xml` автоматически включает `snippets/lineage.xml`, `snippets/asus.xml` и `snippets/markw.xml`. Не копируйте эти файлы в `.repo/local_manifests/`: это создаст дубли проектов и ошибку `duplicate path`. Если они уже были скопированы, сначала переместите локальные копии в резервную папку вне `.repo/local_manifests/`, затем повторите sync.
+
+В `snippets/lineage.xml` оставлены общие дополнения для целевых Qualcomm-платформ и kernel build tools; ссылки на CAF-проекты других SoC удалены. В манифест включены оба целевых семейства ASUS и markw.
 
 ## Сборка
 
