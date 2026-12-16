@@ -6,7 +6,7 @@
 - ASUS Zenfone Max Pro M2 — `X01BD` (SDM660);
 - Xiaomi Redmi 4 Prime — `markw` (MSM8953).
 
-В `default.xml` сохранены базовые проекты Android/LineageOS. Из синхронизации по умолчанию исключены некоторые проекты Google/Pixel и эмуляторов, не требуемые целевыми устройствами. `device/generic/vulkan-cereal`, `device/google/cuttlefish`, `device/generic/goldfish` и `device/generic/goldfish-opengl` оставлены в синхронизации как выявленная цепочка Soong-зависимостей: `external/crosvm` и `packages/modules/Virtualization` ссылаются на их модули и namespace (`libgfxstream_backend`, `libcdisk_spec`, `libcuttlefish_fs`, `libcuttlefish_utils`, `libimage_aggregator`, `device/generic/goldfish`, `device/generic/goldfish-opengl`) даже при сборке неэмуляторных устройств. Не исключайте базовые системные проекты без проверки их build-time зависимостей.
+В `default.xml` сохранены базовые проекты Android/LineageOS. Из синхронизации по умолчанию исключены некоторые проекты Google/Pixel и эмуляторов, не требуемые целевыми устройствами. Не удаляйте базовые системные проекты для дальнейшего сокращения синхронизации: это может нарушить сборку.
 
 ## Синхронизация исходников
 

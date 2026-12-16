@@ -57,10 +57,8 @@
   <project path="device/generic/art" name="device/generic/art" groups="pdk,notdefault" remote="aosp" />
   <project path="device/generic/car" name="device/generic/car" groups="pdk,notdefault" remote="aosp" />
   <project path="device/generic/common" name="LineageOS/android_device_generic_common" groups="pdk" />
-  <!-- Defines the namespace imported by Cuttlefish Wi-Fi hwsim APEX Android.bp. -->
-  <project path="device/generic/goldfish" name="device/generic/goldfish" groups="pdk" remote="aosp" />
-  <!-- Required namespace imported by device/generic/goldfish. -->
-  <project path="device/generic/goldfish-opengl" name="device/generic/goldfish-opengl" groups="pdk" remote="aosp" />
+  <project path="device/generic/goldfish" name="device/generic/goldfish" groups="pdk,notdefault" remote="aosp" />
+  <project path="device/generic/goldfish-opengl" name="device/generic/goldfish-opengl" groups="pdk,notdefault" remote="aosp" />
   <project path="device/generic/mini-emulator-arm64" name="device/generic/mini-emulator-arm64" groups="pdk,notdefault" remote="aosp" />
   <project path="device/generic/mini-emulator-armv7-a-neon" name="device/generic/mini-emulator-armv7-a-neon" groups="pdk,notdefault" remote="aosp" />
   <project path="device/generic/mini-emulator-x86" name="device/generic/mini-emulator-x86" groups="pdk,notdefault" remote="aosp" />
@@ -70,12 +68,10 @@
   <project path="device/generic/uml" name="device/generic/uml" groups="device,pdk,notdefault" remote="aosp" />
   <project path="device/generic/x86" name="device/generic/x86" groups="pdk,notdefault" remote="aosp" />
   <project path="device/generic/x86_64" name="device/generic/x86_64" groups="pdk,notdefault" remote="aosp" />
-  <!-- Provides libgfxstream_backend referenced by external/crosvm Android.bp. -->
-  <project path="device/generic/vulkan-cereal" name="device/generic/vulkan-cereal" groups="pdk" remote="aosp" />
+  <project path="device/generic/vulkan-cereal" name="device/generic/vulkan-cereal" groups="pdk,notdefault" remote="aosp" />
   <project path="device/google/atv" name="LineageOS/android_device_google_atv" groups="device,broadcom_pdk,generic_fs,pdk,notdefault" />
   <project path="device/google/contexthub" name="LineageOS/android_device_google_contexthub" groups="device,pdk,notdefault" />
-  <!-- Provides host Cuttlefish modules required by packages/modules/Virtualization Soong files. -->
-  <project path="device/google/cuttlefish" name="device/google/cuttlefish" groups="device,pdk" remote="aosp" />
+  <project path="device/google/cuttlefish" name="device/google/cuttlefish" groups="device,pdk,notdefault" remote="aosp" />
   <project path="device/google/cuttlefish_prebuilts" name="device/google/cuttlefish_prebuilts" groups="device,pdk,notdefault" clone-depth="1" remote="aosp" />
   <project path="device/google/gs-common" name="device/google/gs-common" groups="device,slider,bluejay,pdk-gs-arm,notdefault" remote="aosp" />
   <project path="device/google/vrservices" name="device/google/vrservices" groups="pdk,notdefault" remote="aosp" />
