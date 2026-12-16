@@ -59,7 +59,8 @@
   <project path="device/generic/common" name="LineageOS/android_device_generic_common" groups="pdk" />
   <!-- Defines the namespace imported by Cuttlefish Wi-Fi hwsim APEX Android.bp. -->
   <project path="device/generic/goldfish" name="device/generic/goldfish" groups="pdk" remote="aosp" />
-  <project path="device/generic/goldfish-opengl" name="device/generic/goldfish-opengl" groups="pdk,notdefault" remote="aosp" />
+  <!-- Required namespace imported by device/generic/goldfish. -->
+  <project path="device/generic/goldfish-opengl" name="device/generic/goldfish-opengl" groups="pdk" remote="aosp" />
   <project path="device/generic/mini-emulator-arm64" name="device/generic/mini-emulator-arm64" groups="pdk,notdefault" remote="aosp" />
   <project path="device/generic/mini-emulator-armv7-a-neon" name="device/generic/mini-emulator-armv7-a-neon" groups="pdk,notdefault" remote="aosp" />
   <project path="device/generic/mini-emulator-x86" name="device/generic/mini-emulator-x86" groups="pdk,notdefault" remote="aosp" />
