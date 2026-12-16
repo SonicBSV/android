@@ -68,7 +68,8 @@
   <project path="device/generic/uml" name="device/generic/uml" groups="device,pdk,notdefault" remote="aosp" />
   <project path="device/generic/x86" name="device/generic/x86" groups="pdk,notdefault" remote="aosp" />
   <project path="device/generic/x86_64" name="device/generic/x86_64" groups="pdk,notdefault" remote="aosp" />
-  <project path="device/generic/vulkan-cereal" name="device/generic/vulkan-cereal" groups="pdk,notdefault" remote="aosp" />
+  <!-- Provides libgfxstream_backend referenced by external/crosvm Android.bp. -->
+  <project path="device/generic/vulkan-cereal" name="device/generic/vulkan-cereal" groups="pdk" remote="aosp" />
   <project path="device/google/atv" name="LineageOS/android_device_google_atv" groups="device,broadcom_pdk,generic_fs,pdk,notdefault" />
   <project path="device/google/contexthub" name="LineageOS/android_device_google_contexthub" groups="device,pdk,notdefault" />
   <project path="device/google/cuttlefish" name="device/google/cuttlefish" groups="device,pdk,notdefault" remote="aosp" />
