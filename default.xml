@@ -72,7 +72,8 @@
   <project path="device/generic/vulkan-cereal" name="device/generic/vulkan-cereal" groups="pdk" remote="aosp" />
   <project path="device/google/atv" name="LineageOS/android_device_google_atv" groups="device,broadcom_pdk,generic_fs,pdk,notdefault" />
   <project path="device/google/contexthub" name="LineageOS/android_device_google_contexthub" groups="device,pdk,notdefault" />
-  <project path="device/google/cuttlefish" name="device/google/cuttlefish" groups="device,pdk,notdefault" remote="aosp" />
+  <!-- Provides host Cuttlefish modules required by packages/modules/Virtualization Soong files. -->
+  <project path="device/google/cuttlefish" name="device/google/cuttlefish" groups="device,pdk" remote="aosp" />
   <project path="device/google/cuttlefish_prebuilts" name="device/google/cuttlefish_prebuilts" groups="device,pdk,notdefault" clone-depth="1" remote="aosp" />
   <project path="device/google/gs-common" name="device/google/gs-common" groups="device,slider,bluejay,pdk-gs-arm,notdefault" remote="aosp" />
   <project path="device/google/vrservices" name="device/google/vrservices" groups="pdk,notdefault" remote="aosp" />
