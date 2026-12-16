@@ -6,7 +6,7 @@
 - ASUS Zenfone Max Pro M2 — `X01BD` (SDM660);
 - Xiaomi Redmi 4 Prime — `markw` (MSM8953).
 
-`default.xml` восстановлен к исходному манифесту LineageOS 20. Целевые отличия: подключения общих дополнений и деревьев ASUS/Redmi, SonicBSV fork `system/sepolicy` для X00TD/X01BD и SonicBSV fork `vendor/qcom/opensource/commonsys-intf/display` для целевых Qualcomm-устройств. В `snippets/lineage.xml` сокращены только дополнения для других Qualcomm SoC, не относящихся к MSM8953 и SDM660.
+`default.xml` восстановлен к исходному манифесту LineageOS 20. Целевые отличия: общая LineageOS policy, деревья ASUS/Redmi, SonicBSV fork `system/sepolicy` для X00TD/X01BD и SonicBSV fork `vendor/qcom/opensource/commonsys-intf/display`. `device/lineage/sepolicy` включён как зависимость QCOM policy: он содержит декларации SELinux-свойств, используемых деревьями MSM8953/SDM660. В `snippets/lineage.xml` сокращены дополнения для других Qualcomm SoC.
 
 ## Синхронизация исходников
 
