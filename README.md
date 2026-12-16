@@ -21,7 +21,7 @@ repo sync -c --no-tags
 
 ## Подпись сборки своими ключами (LineageOS 20)
 
-Для LineageOS 20 храни ключи в локальном `vendor/lineage-priv/keys`. Важно: stock `vendor/lineage/config/common.mk` автоматически подключает `vendor/extra/product.mk`, но не `vendor/lineage-priv/keys/keys.mk`. Поэтому `vendor/extra/product.mk` здесь используется только как ранний hook с путём к приватным ключам; сами ключи в `vendor/extra` не хранятся.
+Для этой сборки храни ключи в локальном `vendor/lineage-priv/keys`. В используемом `vendor/lineage/config/common.mk` есть `-include vendor/lineage-priv/keys/keys.mk`, поэтому отдельный hook в `vendor/extra` не нужен. Поскольку include необязательный, отсутствие `keys.mk` не останавливает сборку и оставляет сертификат по умолчанию (`testkey`).
 
 Если ключи ещё не созданы, генерируй их прямо в приватном каталоге. Подставь свои данные в `subject`; не задавай пароль ключам.
 
@@ -41,18 +41,17 @@ for key in releasekey platform shared media networkstack testkey bluetooth sdk_s
 done
 ```
 
-Создай локальный hook, не перезаписывая существующий файл:
+Добавь настройку в подключаемый `keys.mk`, если файла ещё нет:
 
 ```sh
-mkdir -p vendor/extra
-if [ ! -e vendor/extra/product.mk ]; then
-  printf '%s\n' 'PRODUCT_DEFAULT_DEV_CERTIFICATE := vendor/lineage-priv/keys/releasekey' > vendor/extra/product.mk
+if [ ! -e "$keys_dir/keys.mk" ]; then
+  printf '%s\n' 'PRODUCT_DEFAULT_DEV_CERTIFICATE := vendor/lineage-priv/keys/releasekey' > "$keys_dir/keys.mk"
 else
-  grep -n 'PRODUCT_DEFAULT_DEV_CERTIFICATE' vendor/extra/product.mk
+  grep -n 'PRODUCT_DEFAULT_DEV_CERTIFICATE' "$keys_dir/keys.mk"
 fi
 ```
 
-Не публикуй `vendor/lineage-priv/keys`; храни отдельную резервную копию — эти ключи нужны для совместимых обновлений. После lunch проверь выбранный сертификат командой `get_build_var PRODUCT_DEFAULT_DEV_CERTIFICATE`: ожидается `vendor/lineage-priv/keys/releasekey`.
+Не публикуй `vendor/lineage-priv/keys`; храни отдельную резервную копию — эти ключи нужны для совместимых обновлений. После lunch проверь выбранный сертификат командой `get_build_var PRODUCT_DEFAULT_DEV_CERTIFICATE`: ожидается `vendor/lineage-priv/keys/releasekey`. Если команда ничего не выводит, проверь, что `keys.mk` действительно существует, содержит эту переменную и подключается используемым `common.mk`.
 
 ## Сборка
 
