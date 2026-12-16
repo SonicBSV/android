@@ -19,6 +19,31 @@ repo sync -c --no-tags
 
 В `snippets/lineage.xml` оставлены общие дополнения для целевых Qualcomm-платформ и kernel build tools; ссылки на CAF-проекты других SoC удалены. В манифест включены оба целевых семейства ASUS и markw.
 
+## Подпись сборки своими ключами (LineageOS 20)
+
+LineageOS 20 автоматически подключает `vendor/extra/product.mk` из `vendor/lineage/config/common.mk`. Ключи генерируются локально и в репозиторий манифеста не добавляются. Подставьте собственные данные в `subject`; не задавайте пароль ключам.
+
+```sh
+cd ~/LOS20
+subject='/C=US/ST=State/L=City/O=Organization/OU=Android/CN=Android/emailAddress=you@example.com'
+
+test ! -e "$HOME/.android-certs" || { echo "Ключи уже есть в $HOME/.android-certs; не перезаписываю"; exit 1; }
+test ! -e vendor/extra/keys || { echo "Ключи уже есть в vendor/extra/keys; не перезаписываю"; exit 1; }
+test ! -e vendor/extra/product.mk || { echo "vendor/extra/product.mk уже существует; проверь его вручную"; exit 1; }
+mkdir -m 700 -p "$HOME/.android-certs"
+for key in releasekey platform shared media networkstack testkey bluetooth sdk_sandbox verifiedboot; do
+  ./development/tools/make_key "$HOME/.android-certs/$key" "$subject" || exit 1
+done
+
+mkdir -p vendor/extra
+cp -a "$HOME/.android-certs" vendor/extra/keys
+cat > vendor/extra/product.mk <<'EOF'
+PRODUCT_DEFAULT_DEV_CERTIFICATE := vendor/extra/keys/releasekey
+EOF
+```
+
+Это одноразовая генерация: если `~/.android-certs` или `vendor/extra/keys` уже существуют, не запускайте её повторно поверх них. Храните резервную копию ключей отдельно и не публикуйте `vendor/extra/keys` — потеря ключей лишит возможности выпускать совместимые обновления. После настройки выполните обычную сборку.
+
 ## Сборка
 
 ```sh
