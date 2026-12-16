@@ -21,28 +21,33 @@ repo sync -c --no-tags
 
 ## Подпись сборки своими ключами (LineageOS 20)
 
-LineageOS 20 автоматически подключает `vendor/extra/product.mk` из `vendor/lineage/config/common.mk`. Ключи генерируются локально и в репозиторий манифеста не добавляются. Подставьте собственные данные в `subject`; не задавайте пароль ключам.
+Для этой сборки используем уже подключённый локальный путь `vendor/lineage-priv/keys`. Ключи генерируются локально и в репозиторий манифеста не добавляются. Подставьте собственные данные в `subject`; не задавайте пароль ключам.
 
 ```sh
-cd ~/LOS20
+cd ~/LOS20 || exit
 subject='/C=US/ST=State/L=City/O=Organization/OU=Android/CN=Android/emailAddress=you@example.com'
+keys_dir=vendor/lineage-priv/keys
+mkdir -m 700 -p "$keys_dir"
 
-test ! -e "$HOME/.android-certs" || { echo "Ключи уже есть в $HOME/.android-certs; не перезаписываю"; exit 1; }
-test ! -e vendor/extra/keys || { echo "Ключи уже есть в vendor/extra/keys; не перезаписываю"; exit 1; }
-test ! -e vendor/extra/product.mk || { echo "vendor/extra/product.mk уже существует; проверь его вручную"; exit 1; }
-mkdir -m 700 -p "$HOME/.android-certs"
 for key in releasekey platform shared media networkstack testkey bluetooth sdk_sandbox verifiedboot; do
-  ./development/tools/make_key "$HOME/.android-certs/$key" "$subject" || exit 1
+  test ! -e "$keys_dir/$key.pk8" && test ! -e "$keys_dir/$key.x509.pem" || {
+    echo "$keys_dir/$key already exists; stopping to avoid overwriting keys"; exit 1;
+  }
+done
+for key in releasekey platform shared media networkstack testkey bluetooth sdk_sandbox verifiedboot; do
+  ./development/tools/make_key "$keys_dir/$key" "$subject" || exit 1
 done
 
-mkdir -p vendor/extra
-cp -a "$HOME/.android-certs" vendor/extra/keys
-cat > vendor/extra/product.mk <<'EOF'
-PRODUCT_DEFAULT_DEV_CERTIFICATE := vendor/extra/keys/releasekey
+if [ ! -e "$keys_dir/keys.mk" ]; then
+  cat > "$keys_dir/keys.mk" <<'EOF'
+PRODUCT_DEFAULT_DEV_CERTIFICATE := vendor/lineage-priv/keys/releasekey
 EOF
+elif ! grep -Fq 'PRODUCT_DEFAULT_DEV_CERTIFICATE := vendor/lineage-priv/keys/releasekey' "$keys_dir/keys.mk"; then
+  echo "Add PRODUCT_DEFAULT_DEV_CERTIFICATE to the existing $keys_dir/keys.mk manually."
+fi
 ```
 
-Это одноразовая генерация: если `~/.android-certs` или `vendor/extra/keys` уже существуют, не запускайте её повторно поверх них. Храните резервную копию ключей отдельно и не публикуйте `vendor/extra/keys` — потеря ключей лишит возможности выпускать совместимые обновления. После настройки выполните обычную сборку.
+Проверь, что product config подключает `vendor/lineage-priv/keys/keys.mk`; если этот путь уже используется в твоём дереве, дополнительный include не нужен. Команда генерирует ключи сразу в эту папку и останавливается, если одноимённые ключи уже существуют. Не публикуй `vendor/lineage-priv/keys` и храни отдельную резервную копию: ключи понадобятся для совместимых обновлений. После настройки выполни обычную сборку.
 
 ## Сборка
 
