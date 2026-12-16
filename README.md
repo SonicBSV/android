@@ -21,7 +21,9 @@ repo sync -c --no-tags
 
 ## Подпись сборки своими ключами (LineageOS 20)
 
-Для этой сборки используем уже подключённый локальный путь `vendor/lineage-priv/keys`. Ключи генерируются локально и в репозиторий манифеста не добавляются. Подставьте собственные данные в `subject`; не задавайте пароль ключам.
+Для LineageOS 20 храни ключи в локальном `vendor/lineage-priv/keys`. Важно: stock `vendor/lineage/config/common.mk` автоматически подключает `vendor/extra/product.mk`, но не `vendor/lineage-priv/keys/keys.mk`. Поэтому `vendor/extra/product.mk` здесь используется только как ранний hook с путём к приватным ключам; сами ключи в `vendor/extra` не хранятся.
+
+Если ключи ещё не созданы, генерируй их прямо в приватном каталоге. Подставь свои данные в `subject`; не задавай пароль ключам.
 
 ```sh
 cd ~/LOS20 || exit
@@ -37,17 +39,20 @@ done
 for key in releasekey platform shared media networkstack testkey bluetooth sdk_sandbox verifiedboot; do
   ./development/tools/make_key "$keys_dir/$key" "$subject" || exit 1
 done
+```
 
-if [ ! -e "$keys_dir/keys.mk" ]; then
-  cat > "$keys_dir/keys.mk" <<'EOF'
-PRODUCT_DEFAULT_DEV_CERTIFICATE := vendor/lineage-priv/keys/releasekey
-EOF
-elif ! grep -Fq 'PRODUCT_DEFAULT_DEV_CERTIFICATE := vendor/lineage-priv/keys/releasekey' "$keys_dir/keys.mk"; then
-  echo "Add PRODUCT_DEFAULT_DEV_CERTIFICATE to the existing $keys_dir/keys.mk manually."
+Создай локальный hook, не перезаписывая существующий файл:
+
+```sh
+mkdir -p vendor/extra
+if [ ! -e vendor/extra/product.mk ]; then
+  printf '%s\n' 'PRODUCT_DEFAULT_DEV_CERTIFICATE := vendor/lineage-priv/keys/releasekey' > vendor/extra/product.mk
+else
+  grep -n 'PRODUCT_DEFAULT_DEV_CERTIFICATE' vendor/extra/product.mk
 fi
 ```
 
-Проверь, что product config подключает `vendor/lineage-priv/keys/keys.mk`; если этот путь уже используется в твоём дереве, дополнительный include не нужен. Команда генерирует ключи сразу в эту папку и останавливается, если одноимённые ключи уже существуют. Не публикуй `vendor/lineage-priv/keys` и храни отдельную резервную копию: ключи понадобятся для совместимых обновлений. После настройки выполни обычную сборку.
+Не публикуй `vendor/lineage-priv/keys`; храни отдельную резервную копию — эти ключи нужны для совместимых обновлений. После lunch проверь выбранный сертификат командой `get_build_var PRODUCT_DEFAULT_DEV_CERTIFICATE`: ожидается `vendor/lineage-priv/keys/releasekey`.
 
 ## Сборка
 
