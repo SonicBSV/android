@@ -23,7 +23,7 @@ repo sync -c --no-tags
 
 Для этой сборки храни ключи в локальном `vendor/lineage-priv/keys`. В используемом `vendor/lineage/config/common.mk` есть `-include vendor/lineage-priv/keys/keys.mk`, поэтому отдельный hook в `vendor/extra` не нужен. Поскольку include необязательный, отсутствие `keys.mk` не останавливает сборку и оставляет сертификат по умолчанию (`testkey`).
 
-Если ключи ещё не созданы, генерируй их прямо в приватном каталоге. Подставь свои данные в `subject`; не задавай пароль ключам.
+Создавай ключи сразу в `vendor/lineage-priv/keys`, не перемещай их через временный каталог. Скрипт ниже генерирует недостающие пары из набора, используемого в примере crDroid для стандартных ключей Android; существующие полные пары оставляет нетронутыми, а при частично существующей паре останавливается, чтобы ничего не перезаписать. Подставь те же данные `subject`, что и для уже созданных ключей; не задавай пароль.
 
 ```sh
 cd ~/LOS20 || exit
@@ -31,13 +31,17 @@ subject='/C=US/ST=State/L=City/O=Organization/OU=Android/CN=Android/emailAddress
 keys_dir=vendor/lineage-priv/keys
 mkdir -m 700 -p "$keys_dir"
 
-for key in releasekey platform shared media networkstack testkey bluetooth sdk_sandbox verifiedboot; do
-  test ! -e "$keys_dir/$key.pk8" && test ! -e "$keys_dir/$key.x509.pem" || {
-    echo "$keys_dir/$key already exists; stopping to avoid overwriting keys"; exit 1;
-  }
-done
-for key in releasekey platform shared media networkstack testkey bluetooth sdk_sandbox verifiedboot; do
-  ./development/tools/make_key "$keys_dir/$key" "$subject" || exit 1
+for key in bluetooth media networkstack nfc platform releasekey sdk_sandbox shared testkey verifiedboot; do
+  private="$keys_dir/$key.pk8"
+  public="$keys_dir/$key.x509.pem"
+  if [ -f "$private" ] && [ -f "$public" ]; then
+    echo "Keeping existing key pair: $key"
+  elif [ ! -e "$private" ] && [ ! -e "$public" ]; then
+    ./development/tools/make_key "$keys_dir/$key" "$subject" || exit 1
+  else
+    echo "Incomplete key pair for $key; inspect $private and $public before continuing" >&2
+    exit 1
+  fi
 done
 ```
 
